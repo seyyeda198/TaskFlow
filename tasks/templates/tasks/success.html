@@ -1,20 +1,47 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Task Added - TaskFlow</title>
+    <title>Success - TaskFlow</title>
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
 </head>
 <body>
 
-    <h1>Task Submitted Successfully!</h1>
+    <nav class="navbar">
+        <div class="logo">TaskFlow</div>
 
-    <p>Your task has been submitted successfully.</p>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'add_task' %}">Add Task</a>
+        </div>
+    </nav>
 
-    <a href="{% url 'home' %}">Back to Home</a>
+    <div class="success-card">
 
-    <br><br>
+        <h1>Task Submitted Successfully!</h1>
 
-    <a href="{% url 'add_task' %}">Add Another Task</a>
+        <p>
+            Your task has been submitted successfully.
+            Keep organizing your day with TaskFlow.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn">
+            Back to Home
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'add_task' %}">
+            Add Another Task
+        </a>
+
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 TaskFlow. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>
