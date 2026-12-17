@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+<p>Welcome back, {{ request.user.first_name|default:request.user.username }}!</p>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <h2>{{ total_tasks }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Pending Tasks</h3>
+        <h2>{{ pending_tasks }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Completed Tasks</h3>
+        <h2>{{ completed_tasks }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>High Priority</h3>
+        <h2>{{ high_priority_tasks }}</h2>
+    </div>
+
+</div>
+
+{% endblock %}

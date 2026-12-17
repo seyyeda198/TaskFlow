@@ -3,7 +3,8 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm
 from .forms import SignUpForm
-
+from django.contrib.auth.decorators import login_required
+from .models import Task
 
 def home(request):
     return render(request, 'core/home.html')
@@ -40,3 +41,16 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect('login')
+
+@login_required
+def dashboard(request):
+    user_tasks = Task.objects.filter(user=request.user)
+
+    context = {
+        'total_tasks': user_tasks.count(),
+        'pending_tasks': user_tasks.filter(status='Pending').count(),
+        'completed_tasks': user_tasks.filter(status='Done').count(),
+        'high_priority_tasks': user_tasks.filter(priority='High').count(),
+    }
+
+    return render(request, 'core/dashboard.html', context)
