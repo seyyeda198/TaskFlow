@@ -1,0 +1,98 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Home | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row align-items-center mb-5">
+
+        <div class="col-lg-7">
+
+            <span class="badge bg-primary-subtle text-primary mb-3 p-2">
+                YOUR PERSONAL WORKSPACE
+            </span>
+
+            <h1 class="display-4 fw-bold">
+                Get things done.
+                <span class="text-primary">
+                    Stay focused.
+                </span>
+            </h1>
+
+            <p class="text-secondary fs-5 mt-3">
+                Organize your work, manage your priorities,
+                and achieve your goals with TaskFlow.
+            </p>
+
+            <a href="#" class="btn btn-primary btn-lg mt-3">
+                Get Started
+            </a>
+
+        </div>
+
+        <div class="col-lg-5 mt-4 mt-lg-0">
+
+            <div class="card border-0 shadow-sm p-4">
+
+                <h5 class="fw-bold mb-4">
+                    Your workspace
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-6">
+                        <div class="bg-primary-subtle rounded p-3">
+                            <h3 class="fw-bold text-primary">00</h3>
+                            <small>Total Tasks</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-warning-subtle rounded p-3">
+                            <h3 class="fw-bold text-warning">00</h3>
+                            <small>Pending</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-success-subtle rounded p-3">
+                            <h3 class="fw-bold text-success">00</h3>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="bg-danger-subtle rounded p-3">
+                            <h3 class="fw-bold text-danger">00</h3>
+                            <small>High Priority</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <div class="text-center py-4">
+
+        <h2 class="fw-bold">
+            Everything starts with a plan.
+        </h2>
+
+        <p class="text-secondary">
+            Your tasks, your priorities, your progress.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
