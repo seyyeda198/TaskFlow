@@ -1,0 +1,88 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}
+    {% if edit_mode %}Edit Task{% else %}Add Task{% endif %} | TaskFlow
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="page-heading">
+            {% if edit_mode %}Edit Task{% else %}Create New Task{% endif %}
+        </h2>
+        <p class="page-subtitle mb-0">
+            {% if edit_mode %}
+                Update your task details below.
+            {% else %}
+                Add a new task and stay organized.
+            {% endif %}
+        </p>
+    </div>
+
+    <a href="{% url 'task_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Tasks
+    </a>
+</div>
+
+<div class="content-card" style="max-width: 850px;">
+
+    <div class="mb-4">
+        <h5 class="fw-bold mb-1">Task Information</h5>
+        <p class="text-secondary small mb-0">
+            Fill in the details to manage your task.
+        </p>
+    </div>
+
+    <form method="POST" class="task-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+
+            {% for field in form %}
+            <div class="col-md-6">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="text-secondary">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check2-circle me-1"></i>
+                {% if edit_mode %}Update Task{% else %}Create Task{% endif %}
+            </button>
+
+            <a href="{% url 'task_list' %}" class="btn btn-light border">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

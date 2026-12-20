@@ -1,30 +1,107 @@
 {% extends 'core/base.html' %}
 
+{% block title %}Dashboard | TaskFlow{% endblock %}
+
 {% block content %}
 
-<h1>Dashboard</h1>
-<p>Welcome back, {{ request.user.first_name|default:request.user.username }}!</p>
+<div class="mb-4">
+    <h2 class="fw-bold">Dashboard</h2>
+    <p class="text-muted">
+        Welcome back! Here's your task overview.
+    </p>
+</div>
 
-<div class="dashboard-cards">
+<div class="row g-4 mb-5">
 
-    <div class="card">
-        <h3>Total Tasks</h3>
-        <h2>{{ total_tasks }}</h2>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card">
+            <p class="text-muted mb-2">Total Tasks</p>
+            <h2 class="fw-bold">{{ total_tasks }}</h2>
+        </div>
     </div>
 
-    <div class="card">
-        <h3>Pending Tasks</h3>
-        <h2>{{ pending_tasks }}</h2>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card">
+            <p class="text-muted mb-2">Pending Tasks</p>
+            <h2 class="fw-bold text-warning">
+                {{ pending_tasks }}
+            </h2>
+        </div>
     </div>
 
-    <div class="card">
-        <h3>Completed Tasks</h3>
-        <h2>{{ completed_tasks }}</h2>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card">
+            <p class="text-muted mb-2">Completed Tasks</p>
+            <h2 class="fw-bold text-success">
+                {{ completed_tasks }}
+            </h2>
+        </div>
     </div>
 
-    <div class="card">
-        <h3>High Priority</h3>
-        <h2>{{ high_priority_tasks }}</h2>
+    <div class="col-md-6 col-xl-3">
+        <div class="card stat-card">
+            <p class="text-muted mb-2">High Priority</p>
+            <h2 class="fw-bold text-danger">
+                {{ high_priority_tasks }}
+            </h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h4 class="fw-bold">Recent Tasks</h4>
+
+        <a href="{% url 'task_list' %}"
+           class="btn btn-outline-primary btn-sm">
+            View All
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for task in recent_tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.priority }}</td>
+                    <td>{{ task.due_date|date:"d M Y" }}</td>
+                    <td>
+                        {% if task.status == 'Done' %}
+                        <span class="badge bg-success">Done</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No tasks available.
+                        <a href="{% url 'task_create' %}">
+                            Add your first task
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
     </div>
 
 </div>
