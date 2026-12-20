@@ -1,0 +1,198 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}My Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="page-heading">My Tasks</h2>
+        <p class="page-subtitle mb-0">
+            View and manage all your tasks in one place.
+        </p>
+    </div>
+
+    <a href="{% url 'task_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Add New Task
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">Task Overview</h5>
+        <span class="badge bg-light text-dark border">
+            {{ tasks|length }} Tasks
+        </span>
+    </div>
+
+    {% if tasks %}
+
+    <div class="table-responsive">
+        <table class="table task-table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+
+                    <td>
+                        <div class="fw-semibold">{{ task.title }}</div>
+                        <small class="text-secondary">
+                            {{ task.description|truncatechars:55 }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {% if task.priority == 'High' %}
+                            <span class="badge bg-danger-subtle text-danger">High</span>
+                        {% elif task.priority == 'Medium' %}
+                            <span class="badge bg-warning-subtle text-warning-emphasis">Medium</span>
+                        {% else %}
+                            <span class="badge bg-success-subtle text-success">Low</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="text-secondary">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            {{ task.due_date|date:"d M Y" }}
+                        </span>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if task.status == 'Done' %}
+                            <span class="badge bg-success-subtle text-success">
+                                <i class="bi bi-check-circle me-1"></i>Completed
+                            </span>
+                        {% else %}
+                            <span class="badge bg-primary-subtle text-primary">
+                                <i class="bi bi-clock me-1"></i>Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+                        <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+
+                            {% if task.status != 'Done' %}
+                            <form method="POST" action="{% url 'task_complete' task.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                    <i class="bi bi-check-lg me-1"></i>Complete
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <a href="{% url 'task_edit' task.pk %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal{{ task.pk }}">
+                                <i class="bi bi-trash me-1"></i>Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <!-- Delete Confirmation Modal -->
+                <div class="modal fade"
+                     id="deleteModal{{ task.pk }}"
+                     tabindex="-1"
+                     aria-labelledby="deleteModalLabel{{ task.pk }}"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow">
+
+                            <div class="modal-header border-0">
+                                <h5 class="modal-title fw-bold"
+                                    id="deleteModalLabel{{ task.pk }}">
+                                    <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+                                    Delete Task?
+                                </h5>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+                            </div>
+
+                            <div class="modal-body text-center py-3">
+                                <p class="text-muted mb-2">
+                                    Are you sure you want to delete
+                                </p>
+
+                                <h5 class="fw-bold">{{ task.title }}</h5>
+
+                                <p class="text-danger small mb-0">
+                                    This action cannot be undone.
+                                </p>
+                            </div>
+
+                            <div class="modal-footer justify-content-center border-0">
+                                <button type="button"
+                                        class="btn btn-light px-4"
+                                        data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <form method="POST"
+                                      action="{% url 'task_delete' task.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger px-4">
+                                        Yes, Delete
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="text-center py-5">
+        <i class="bi bi-clipboard2-x text-secondary"
+           style="font-size: 55px;"></i>
+
+        <h5 class="fw-bold mt-3">No Tasks Yet</h5>
+
+        <p class="text-secondary">
+            You haven't created any tasks. Start by adding your first task.
+        </p>
+
+        <a href="{% url 'task_create' %}" class="btn btn-primary mt-2">
+            <i class="bi bi-plus-lg me-1"></i> Create Your First Task
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
